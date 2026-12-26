@@ -1,6 +1,6 @@
 # Challenge 2, part 3: only valid moves
 
-Recorded 2026-10-29 12:50 UTC with Node.js 22.22.2, SQLite 3.51.2, PostgreSQL 17.11, MySQL 8.4.13.
+Recorded 2026-12-26 14:54 UTC with Node.js 22.24.0, SQLite 3.54.1, PostgreSQL 17.12, MySQL 8.4.13.
 
 ## Moves on one task
 

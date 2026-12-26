@@ -29,11 +29,21 @@ async function crash() {
 }
 
 if (recover) {
-  // Work left "running" by this watcher's last life was cut off. We cannot
-  // know how far it got, so say so: running -> failed is an allowed move.
-  // YOUR TURN (chapter 2.7): mark this watcher's running tasks as failed, log an event for each, and report how many.
-  const interrupted = [];
-  // END YOUR TURN
+let interrupted;
+if (db.kind === "mysql") {
+  interrupted = await db.query("SELECT id FROM tasks WHERE status = 'running' AND claimed_by = $1", [me]);
+  for (const { id } of interrupted) {
+    await db.run("UPDATE tasks SET status = 'failed' WHERE id = $1 AND status = 'running'", [id]);
+  }
+} else {
+  interrupted = await db.query(
+    "UPDATE tasks SET status = 'failed' WHERE status = 'running' AND claimed_by = $1 RETURNING id",
+    [me],
+  );
+}
+for (const { id } of interrupted) {
+  await db.run("INSERT INTO events (task_id, kind) VALUES ($1, 'interrupted by a restart')", [id]);
+}
   await step(`recovered ${interrupted.length} interrupted task(s)`);
 }
 
