@@ -1,6 +1,6 @@
 # Challenge 2, part 2: a transaction
 
-Recorded 2026-10-29 12:49 UTC with Node.js 22.22.2, SQLite 3.51.2, PostgreSQL 17.11, MySQL 8.4.13.
+Recorded 2026-12-26 14:50 UTC with Node.js 22.24.0, SQLite 3.54.1, PostgreSQL 17.12, MySQL 8.4.13.
 
 ## What the watcher did before it died
 

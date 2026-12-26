@@ -21,11 +21,14 @@ export async function errorHalfway(kind, { transaction }) {
   let error = "none";
   // YOUR TURN (chapter 2.7): when `transaction` is true, add BEGIN before the writes, COMMIT after them, and ROLLBACK in the catch.
   try {
+    if (transaction) await db.exec("BEGIN");
     await db.run("UPDATE tasks SET status = 'claimed', claimed_by = 'A' WHERE id = 1 AND status = 'pending'");
     await db.run("INSERT INTO sessions (task_id, worker) VALUES (1, 'A')");
     await db.run("INSERT INTO events (task_id, kind) VALUES (1, NULL)");
+    if (transaction) await db.exec("COMMIT");
   } catch (e) {
     error = e.message;
+    if (transaction) await db.exec("ROLLBACK");
   }
   // END YOUR TURN
   const state = await taskState(db, 1);
