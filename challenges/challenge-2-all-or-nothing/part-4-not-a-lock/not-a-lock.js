@@ -14,8 +14,7 @@ const here = import.meta.dirname;
 const RESULTS = path.join(here, "results.md");
 const CLAIMS = {
   unchecked: "UPDATE tasks SET status = 'claimed', claimed_by = $1 WHERE id = 1",
-  // YOUR TURN (chapter 2.7): the same UPDATE, but it only claims task 1 if it is still pending.
-  checked: "UPDATE tasks SET status = 'claimed', claimed_by = $1 WHERE id = 1",
+  checked: "UPDATE tasks SET status = 'claimed', claimed_by = $1 WHERE id = 1 AND status = 'pending'",
   // END YOUR TURN
 };
 
