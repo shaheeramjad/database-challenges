@@ -30,12 +30,12 @@ const LEASE_COLUMNS = `
 // Returns the new fencing number, or null if someone else holds a live lease.
 export async function takeLease(db, taskId, worker, now) {
   // YOUR TURN (chapter 4.7): also allow the claim when the task is running but its lease ran out before `now`.
-  const changed = await db.run(
-    `UPDATE tasks
-     SET status = 'running', lease_owner = $1, lease_until = $2, lease_token = lease_token + 1
-     WHERE id = $3 AND status = 'pending'`,
-    [worker, now + LEASE_MS, taskId],
-  );
+const changed = await db.run(
+  `UPDATE tasks
+   SET status = 'running', lease_owner = $1, lease_until = $2, lease_token = lease_token + 1
+   WHERE id = $3 AND (status = 'pending' OR (status = 'running' AND lease_until < $4))`,
+  [worker, now + LEASE_MS, taskId, now],
+);
   // END YOUR TURN
   if (changed !== 1) return null;
   const [{ token }] = await db.query("SELECT lease_token AS token FROM tasks WHERE id = $1", [taskId]);
@@ -53,7 +53,10 @@ export async function renew(db, taskId, token, now) {
 // Finish the task, but only if your fencing number is still the current one.
 export async function finish(db, taskId, token, worker) {
   // YOUR TURN (chapter 4.7): finish only if `token` is still the task's lease_token and the task is still running.
-  return db.run("UPDATE tasks SET status = 'done', claimed_by = $1 WHERE id = $2", [worker, taskId]);
+  return db.run(
+  "UPDATE tasks SET status = 'done', claimed_by = $1 WHERE id = $2 AND lease_token = $3 AND status = 'running'",
+  [worker, taskId, token],
+);
   // END YOUR TURN
 }
 

@@ -23,8 +23,14 @@ export const SQLITE_LOCKS = `
 // Try to take the lock without waiting. Returns true or false.
 export async function tryLock(db, owner) {
   // YOUR TURN (chapter 4.7): on PostgreSQL and MySQL, try to take the lock without waiting, and return true or false.
-  if (db.kind === "postgres" || db.kind === "mysql") return false;
-  // END YOUR TURN
+  if (db.kind === "postgres") {
+  const [row] = await db.query("SELECT pg_try_advisory_lock($1) AS got", [WATCHER_KEY]);
+  return row.got === true;
+}
+if (db.kind === "mysql") {
+  const [row] = await db.query("SELECT GET_LOCK($1, 0) AS got", [WATCHER_NAME]);
+  return Number(row.got) === 1;
+}  // END YOUR TURN
   try {
     await db.run("INSERT INTO locks (name, owner) VALUES ($1, $2)", [WATCHER_NAME, owner]);
     return true;
