@@ -1,6 +1,6 @@
 # Challenge 3, part 3: one writer at a time
 
-Recorded 2026-12-26 15:57 UTC with Node.js 22.24.0, SQLite 3.54.1, PostgreSQL 17.12, MySQL 8.4.13.
+Recorded 2026-12-26 16:13 UTC with Node.js 22.24.0, SQLite 3.54.1, PostgreSQL 17.12, MySQL 8.4.13.
 
 ## The deferred trap, step by step
 
@@ -22,9 +22,9 @@ Four processes claim 100 tasks. Each claim is one transaction: read the next pen
 
 | database | begin | busy timeout (ms) | sessions | tasks with two sessions | failed transactions | total (ms) | errors |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| sqlite | BEGIN | 0 | 100 | 0 | 250 | 440 | 80 x 5: database is locked; 170 x 517: database is locked |
-| sqlite | BEGIN | 5000 | 100 | 0 | 263 | 452 | 175 x 517: database is locked; 88 x 5: database is locked |
-| sqlite | BEGIN IMMEDIATE | 0 | 100 | 0 | 774 | 444 | 774 x 5: database is locked |
-| sqlite | BEGIN IMMEDIATE | 5000 | 100 | 0 | 0 | 565 | none |
-| postgres | BEGIN | none | 100 | 0 | 0 | 591 | none |
-| mysql | BEGIN | none | 100 | 0 | 0 | 711 | none |
+| sqlite | BEGIN | 0 | 100 | 0 | 244 | 425 | 162 x 517: database is locked; 82 x 5: database is locked |
+| sqlite | BEGIN | 5000 | 100 | 0 | 265 | 448 | 97 x 5: database is locked; 168 x 517: database is locked |
+| sqlite | BEGIN IMMEDIATE | 0 | 100 | 0 | 773 | 435 | 773 x 5: database is locked |
+| sqlite | BEGIN IMMEDIATE | 5000 | 100 | 0 | 0 | 483 | none |
+| postgres | BEGIN | none | 100 | 0 | 0 | 649 | none |
+| mysql | BEGIN | none | 100 | 0 | 0 | 695 | none |

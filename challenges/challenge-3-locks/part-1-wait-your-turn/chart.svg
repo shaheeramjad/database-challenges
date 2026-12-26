@@ -13,39 +13,38 @@
 <text x="12" y="586" font-weight="bold" fill="#111">mysql same: B</text>
 <text x="12" y="642" font-weight="bold" fill="#111">mysql other: A</text>
 <text x="12" y="698" font-weight="bold" fill="#111">mysql other: B</text>
-<rect x="110.99688473520249" y="60" width="309.03426791277263" height="36" rx="4" fill="#1f7a4d"/>
-<text x="116.99688473520249" y="82" fill="#fff">claimed it</text>
-<rect x="113.98753894080997" y="116" width="328.97196261682245" height="36" rx="4" fill="#b9770e"/>
-<text x="119.98753894080997" y="138" fill="#fff">waits</text>
-<rect x="442.9595015576324" y="116" width="2.990654205607484" height="36" rx="4" fill="#34495e"/>
-<rect x="110.99688473520249" y="172" width="302.0560747663551" height="36" rx="4" fill="#1f7a4d"/>
-<text x="116.99688473520249" y="194" fill="#fff">claimed it</text>
-<rect x="112.99065420560747" y="228" width="327.9750778816199" height="36" rx="4" fill="#b9770e"/>
+<rect x="110" y="60" width="302.05607476635515" height="36" rx="4" fill="#1f7a4d"/>
+<text x="116" y="82" fill="#fff">claimed it</text>
+<rect x="112.99065420560747" y="116" width="327.9750778816199" height="36" rx="4" fill="#b9770e"/>
+<text x="118.99065420560747" y="138" fill="#fff">waits</text>
+<rect x="440.96573208722737" y="116" width="2.990654205607541" height="36" rx="4" fill="#34495e"/>
+<rect x="110" y="172" width="301.05919003115264" height="36" rx="4" fill="#1f7a4d"/>
+<text x="116" y="194" fill="#fff">claimed it</text>
+<rect x="112.99065420560747" y="228" width="328.97196261682245" height="36" rx="4" fill="#b9770e"/>
 <text x="118.99065420560747" y="250" fill="#fff">waits</text>
-<rect x="440.96573208722737" y="228" width="309.03426791277263" height="36" rx="4" fill="#1f7a4d"/>
-<text x="446.96573208722737" y="250" fill="#fff">claimed it</text>
-<rect x="110" y="284" width="13.956386292834893" height="36" rx="4" fill="#b9770e"/>
-<rect x="123.95638629283489" y="284" width="304.0498442367601" height="36" rx="4" fill="#1f7a4d"/>
-<text x="129.9563862928349" y="306" fill="#fff">claimed it</text>
-<rect x="126.94704049844236" y="340" width="301.05919003115264" height="36" rx="4" fill="#b9770e"/>
-<text x="132.94704049844236" y="362" fill="#fff">waits</text>
-<rect x="428.00623052959503" y="340" width="2.9906542056074272" height="36" rx="4" fill="#34495e"/>
-<rect x="112.99065420560747" y="396" width="303.0529595015576" height="36" rx="4" fill="#1f7a4d"/>
-<text x="118.99065420560747" y="418" fill="#fff">claimed it</text>
-<rect x="118.97196261682242" y="452" width="302.0560747663551" height="36" rx="4" fill="#1f7a4d"/>
-<text x="124.97196261682242" y="474" fill="#fff">claimed it</text>
-<rect x="110" y="508" width="13.956386292834893" height="36" rx="4" fill="#b9770e"/>
-<rect x="123.95638629283489" y="508" width="314.01869158878503" height="36" rx="4" fill="#1f7a4d"/>
-<text x="129.9563862928349" y="530" fill="#fff">claimed it</text>
-<rect x="126.94704049844236" y="564" width="313.0218068535826" height="36" rx="4" fill="#b9770e"/>
-<text x="132.94704049844236" y="586" fill="#fff">waits</text>
-<rect x="439.9688473520249" y="564" width="2.990654205607484" height="36" rx="4" fill="#34495e"/>
-<rect x="110" y="620" width="13.956386292834893" height="36" rx="4" fill="#b9770e"/>
-<rect x="123.95638629283489" y="620" width="312.02492211838006" height="36" rx="4" fill="#1f7a4d"/>
-<text x="129.9563862928349" y="642" fill="#fff">claimed it</text>
-<rect x="125.95015576323988" y="676" width="6.978193146417453" height="36" rx="4" fill="#b9770e"/>
-<rect x="132.92834890965733" y="676" width="304.0498442367601" height="36" rx="4" fill="#1f7a4d"/>
-<text x="138.92834890965733" y="698" fill="#fff">claimed it</text>
+<rect x="441.96261682242994" y="228" width="308.03738317757006" height="36" rx="4" fill="#1f7a4d"/>
+<text x="447.96261682242994" y="250" fill="#fff">claimed it</text>
+<rect x="114.98442367601245" y="284" width="305.04672897196264" height="36" rx="4" fill="#1f7a4d"/>
+<text x="120.98442367601245" y="306" fill="#fff">claimed it</text>
+<rect x="117.97507788161994" y="340" width="303.0529595015576" height="36" rx="4" fill="#b9770e"/>
+<text x="123.97507788161994" y="362" fill="#fff">waits</text>
+<rect x="421.02803738317755" y="340" width="2.990654205607484" height="36" rx="4" fill="#34495e"/>
+<rect x="114.98442367601245" y="396" width="311.0280373831776" height="36" rx="4" fill="#1f7a4d"/>
+<text x="120.98442367601245" y="418" fill="#fff">claimed it</text>
+<rect x="121.96261682242991" y="452" width="304.0498442367601" height="36" rx="4" fill="#1f7a4d"/>
+<text x="127.96261682242991" y="474" fill="#fff">claimed it</text>
+<rect x="110" y="508" width="5.981308411214954" height="36" rx="4" fill="#b9770e"/>
+<rect x="115.98130841121495" y="508" width="313.0218068535825" height="36" rx="4" fill="#1f7a4d"/>
+<text x="121.98130841121495" y="530" fill="#fff">claimed it</text>
+<rect x="117.97507788161994" y="564" width="313.0218068535825" height="36" rx="4" fill="#b9770e"/>
+<text x="123.97507788161994" y="586" fill="#fff">waits</text>
+<rect x="430.99688473520246" y="564" width="2.990654205607484" height="36" rx="4" fill="#34495e"/>
+<rect x="110" y="620" width="6.978193146417439" height="36" rx="4" fill="#b9770e"/>
+<rect x="116.97819314641744" y="620" width="306.04361370716515" height="36" rx="4" fill="#1f7a4d"/>
+<text x="122.97819314641744" y="642" fill="#fff">claimed it</text>
+<rect x="119.96884735202492" y="676" width="7.975077881619939" height="36" rx="4" fill="#b9770e"/>
+<rect x="127.94392523364486" y="676" width="303.0529595015576" height="36" rx="4" fill="#1f7a4d"/>
+<text x="133.94392523364485" y="698" fill="#fff">claimed it</text>
 <line x1="110" y1="732" x2="750" y2="732" stroke="#888"/>
 <text x="110" y="748" text-anchor="middle" fill="#555">0 ms</text>
 <text x="270.4984423676012" y="748" text-anchor="middle" fill="#555">161 ms</text>
