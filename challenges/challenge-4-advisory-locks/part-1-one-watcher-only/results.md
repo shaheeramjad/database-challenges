@@ -1,6 +1,6 @@
 # Challenge 4, part 1: one watcher only
 
-Recorded 2026-10-29 13:09 UTC with Node.js 22.22.2, SQLite 3.51.2, PostgreSQL 17.11, MySQL 8.4.13.
+Recorded 2026-12-26 17:25 UTC with Node.js 22.24.0, SQLite 3.54.1, PostgreSQL 17.12, MySQL 8.4.13.
 
 ## Without a lock: two copies of watcher A
 
@@ -19,8 +19,8 @@ A starts first and takes the lock. B starts while A is still running.
 | database | watcher A | watcher B | lock held by |
 | --- | --- | --- | --- |
 | sqlite | watcher A got the lock and is running | watcher B found the lock taken and stopped | row says A |
-| postgres | watcher A got the lock and is running | watcher B found the lock taken and stopped | connection 3550 |
-| mysql | watcher A got the lock and is running | watcher B found the lock taken and stopped | connection 635 |
+| postgres | watcher A got the lock and is running | watcher B found the lock taken and stopped | connection 1469 |
+| mysql | watcher A got the lock and is running | watcher B found the lock taken and stopped | connection 683 |
 
 ## After A is killed
 

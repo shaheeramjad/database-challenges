@@ -1,6 +1,6 @@
 # Challenge 4, part 2: what a lock covers
 
-Recorded 2026-12-26 17:19 UTC with Node.js 22.24.0, SQLite 3.54.1, PostgreSQL 17.12, MySQL 8.4.13.
+Recorded 2026-12-26 17:25 UTC with Node.js 22.24.0, SQLite 3.54.1, PostgreSQL 17.12, MySQL 8.4.13.
 
 ## When is the lock given back
 
