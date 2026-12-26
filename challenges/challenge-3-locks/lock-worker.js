@@ -68,7 +68,7 @@ const strategies = {
   "skip locked": async () => {
     // YOUR TURN (chapter 3.7): lock the next pending row that nobody else holds, and never wait.
     await db.exec("BEGIN");
-    const [task] = await db.query(`${NEXT} FOR UPDATE`);
+    const [task] = await db.query(`${NEXT} FOR UPDATE SKIP LOCKED`);
     return task ? task.id : null;
     // END YOUR TURN
   },
@@ -84,9 +84,32 @@ const strategies = {
 // transaction, then commit. Returns the task id, or null if none was free.
 async function shortClaim() {
   // YOUR TURN (chapter 3.7): BEGIN (BEGIN IMMEDIATE on SQLite), claim the next pending task in one UPDATE
-  // (RETURNING id on PostgreSQL and SQLite, LAST_INSERT_ID(id) on MySQL), insert its session, COMMIT,
-  // and return the id. If nothing was claimed, COMMIT and return null.
-  throw new Error("Your turn: write shortClaim() in lock-worker.js (chapter 3.7)");
+await db.exec(db.kind === "sqlite" ? "BEGIN IMMEDIATE" : "BEGIN");
+let id = null;
+
+if (db.kind === "mysql") {
+  const changed = await db.run(
+    "UPDATE tasks SET id = LAST_INSERT_ID(id), status = 'claimed', claimed_by = $1 WHERE status = 'pending' ORDER BY id LIMIT 1",
+    [o.name],
+  );
+  if (changed === 1) {
+    const [row] = await db.query("SELECT LAST_INSERT_ID() AS id");
+    id = row.id;
+  }
+} else {
+  const [row] = await db.query(
+    `UPDATE tasks SET status = 'claimed', claimed_by = $1
+     WHERE id = (${NEXT}) AND status = 'pending' RETURNING id`,
+    [o.name],
+  );
+  id = row ? row.id : null;
+}
+
+if (id !== null) {
+  await db.run("INSERT INTO sessions (task_id, worker) VALUES ($1, $2)", [id, o.name]);
+}
+await db.exec("COMMIT");
+return id;
   // END YOUR TURN
 }
 
